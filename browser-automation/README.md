@@ -23,28 +23,30 @@ Each tool loaded each page once. Naukri needed to return 20 job cards with title
 
 ## Every site we tried (2026-12-10)
 
-One logged-out run per site, plain launch. "Pass" means we counted links, elements or text. We did not check that individual job cards or PR rows are usable.
+Logged out, plain launch, no stealth, one run per tool per page unless noted. Counts are links or elements, not validated job cards or PR rows. Every Cloudflare, "Access Denied" or "Prove your humanity" page was treated as a stop.
 
-| Area | Site | Lightpanda | Patchright | Agent Browser |
+| Site | Lightpanda | Agent Browser | Patchright | Obscura |
 |---|---|---|---|---|
-| Jobs (India) | Foundit | **Pass** (22 links, 5 s) | Access Denied | Access Denied |
-| | Wellfound | **Pass** (37 links, 6 s) | **Pass** (10 s) | **Pass** (30 s) |
-| | Instahyre | Loads, 30 links (not verified as job cards) | Cloudflare | Cloudflare |
-| | Indeed India | Cloudflare | Blocked | Blocked |
-| Jobs (Saudi) | Bayt | **Pass** (56 jobs found) | not tested | not tested |
-| | NaukriGulf | **Pass** (79 links) | not tested | not tested |
-| | stc careers | Loads, only 4 job links | not tested | not tested |
-| | Aramco careers | Landing page, 0 job links | not tested | not tested |
-| | GulfTalent | Cloudflare | not tested | not tested |
-| | Indeed Saudi Arabia | Cloudflare | not tested | not tested |
-| GitHub | Profile, PR list, repo search, repo page | **Pass**, all 4 | not tested | not tested |
-| Reddit | www and old subreddit pages | Empty, then a stub | not tested | not tested |
-| | New-posts page, user page | **Pass** | not tested | not tested |
-| LinkedIn | Job search | Zero job cards | not tested | not tested |
+| Foundit | Pass (22 links) | Access Denied | Access Denied | not run |
+| Wellfound | Pass (37) | Pass (37, 30 s) | Pass (37, 10 s) | not run |
+| Instahyre | Loads, 30 links (unverified) | Cloudflare | Cloudflare | not run |
+| Indeed India | Cloudflare | Blocked | Blocked | not run |
+| Bayt | Cloudflare in 2 of 3 runs, one pass | Cloudflare | Cloudflare | Cloudflare |
+| GulfTalent | Cloudflare | Cloudflare | Cloudflare | Cloudflare |
+| NaukriGulf | One pass (79 links), then an empty page | Site can't be reached | HTTP2 error | JS-disabled shell |
+| Indeed Saudi Arabia | Cloudflare | Blocked | Blocked | Cloudflare |
+| Aramco careers | Loads, no job cards | Timed out | Timed out | Loads, no job cards |
+| Humain careers | Page shell only | Cloudflare | Cloudflare | Cloudflare |
+| GitHub repo, issues | Pass (1 to 3 s) | Pass (slow) | Pass | Repo pass, issues failed |
+| GitHub PR, trending | Pass | Failed (empty page) | Pass | PR pass, trending partial |
+| Reddit | Inconsistent: one page empty, two pages pass | Blocked ("Prove your humanity") | 0 post links | Timed out or failed |
+| LinkedIn job search | 0 job links | **Pass** (60 links, 10 s) | Pass (60, 17 s) | Partial |
+| LinkedIn company page | Timed out | **Pass** (3 s) | Pass | Pass |
+| LinkedIn public profile | Pass | Pass | Pass | Partial (sign-in form) |
 
-Results are inconsistent: Bayt hit Cloudflare in one run and passed in another, and the same subreddit returned an empty page once and a full page once. Google Careers returned links with empty titles. Obscura was not run on these sites.
+**What this shows:** no tool wins everywhere. Lightpanda is fastest and best on GitHub and some job boards but unreliable on Reddit, LinkedIn and Cloudflare sites. Agent Browser is best on LinkedIn. Results also vary between runs: Bayt and NaukriGulf passed once and failed on a later run.
 
-**Which tool each site uses:** Naukri, Foundit and Wellfound use a Lightpanda scan with a signed-in browser fallback. Bayt and NaukriGulf use Lightpanda with a retry. GitHub uses `gh`. Reddit uses the connected Reddit app. LinkedIn uses the real browser. Foundit, Instahyre, Indeed and GulfTalent need a human in a real browser.
+**Which route each site uses:** GitHub uses `gh` (Lightpanda for public pages). Reddit uses the connected app. LinkedIn uses Agent Browser, with Patchright as fallback. Naukri, Foundit and Wellfound use a Lightpanda scan with a signed-in browser fallback. Bayt, GulfTalent, NaukriGulf and Indeed need a human in a real browser. Not tested: signed-in pages, repeat runs, Obscura's scrape and mcp modes, and individual job or listing pages.
 
 ## Why the Chromium tools lost
 
