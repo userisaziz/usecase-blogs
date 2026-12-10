@@ -73,6 +73,18 @@ Lightpanda is best on all four GitHub pages (about 1 to 3 s), with Patchright as
 
 **Which route each site uses:** GitHub uses `gh` (Lightpanda for public pages). Reddit uses the connected app. LinkedIn uses Agent Browser, with Patchright as fallback. Naukri, Foundit and Wellfound use a Lightpanda scan with a signed-in browser fallback. Bayt, GulfTalent, NaukriGulf and Indeed need a human in a real browser. Not tested: signed-in pages, repeat runs, Obscura's scrape and mcp modes, and individual job or listing pages.
 
+## Fallback candidates (2026-12-10)
+
+Camoufox (modified Firefox) tried on pages that blocked the other tools. One pass per page, headless, logged out, fresh browser each time; times include launch. Nodriver, Stagehand, Skyvern and Crawlee: not run yet. Only LinkedIn has reported so far; Naukri and Reddit rows are pending.
+
+| Site / page | Camoufox time | Result |
+|---|---|---|
+| LinkedIn job search (AI engineer, Bengaluru) | 43.3 s | Pass: 9,000+ roles title, 120 card elements (Lightpanda returned zero here) |
+| LinkedIn company page (Microsoft) | 26.2 s | Pass |
+| LinkedIn public profile | 32.1 s | Fail: HTTP 999, redirected to sign-up wall (single pass, may differ on rerun) |
+
+Notes: Camoufox is a read-only third fallback after Agent Browser and Patchright, and does not help on LinkedIn public profiles. Setup: the ~1.2 GB browser download stalled in its own fetcher and was fetched by hand with curl.
+
 ## Why the Chromium tools lost
 
 Naukri refused the plain headless Chrome that Patchright and Agent Browser launch. Lightpanda got through only because the site doesn't recognise it. That is luck, not a feature, so keep a fallback.
