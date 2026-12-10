@@ -44,6 +44,31 @@ Logged out, plain launch, no stealth, one run per tool per page unless noted. Co
 | LinkedIn company page | Timed out | **Pass** (3 s) | Pass | Pass |
 | LinkedIn public profile | Pass | Pass | Pass | Partial (sign-in form) |
 
+### GitHub detail (2026-12-10)
+
+One pass per page per tool, logged out, plain launch, no stealth. No login wall, Cloudflare check or CAPTCHA appeared. Counts are regex counts on the rendered HTML.
+
+| Tool | Page | Time | Result |
+|---|---|---|---|
+| Lightpanda | Repo vercel-labs/skills (file rows) | 3 s | Pass, 38 |
+| Lightpanda | PR Overclocked1999/dualstack-mcp/pull/5 | 2 s | Pass, 4 comment blocks |
+| Lightpanda | Issues list vercel-labs/skills | 1 s | Pass, 25 |
+| Lightpanda | github.com/trending | 2 s | Pass, 12 cards (title came back with an odd prefix, probably from the wrapper; timings may be low because the server was already running) |
+| Agent Browser 0.45.0 | Repo | 33 s | Pass, 38 (slow) |
+| Agent Browser 0.45.0 | PR | 6 s | Fail: empty HTML, daemon "EOF while parsing" |
+| Agent Browser 0.45.0 | Issues | 23 s | Pass, 25 (slow) |
+| Agent Browser 0.45.0 | Trending | 5 s | Fail: empty HTML, daemon EOF |
+| Patchright | Repo | 10 s | Pass, 38 |
+| Patchright | PR | 13 s | Pass, 4 |
+| Patchright | Issues | 8 s | Pass, 25 |
+| Patchright | Trending | 8 s | Pass, 12 |
+| Obscura 0.2.8 | Repo | 32 s | Pass, 38 |
+| Obscura 0.2.8 | PR | 32 s | Pass, 4 |
+| Obscura 0.2.8 | Issues | 35 s | Fail: a V8 core module timed out |
+| Obscura 0.2.8 | Trending | 15 s | Partial, 12 cards, did not run cleanly |
+
+Lightpanda is best on all four GitHub pages (about 1 to 3 s), with Patchright as fallback. For PR status, `gh pr view --json` is faster and more accurate than any browser. Not tested: signed-in pages, search, code view, Actions, repeat runs (no variance), rate limiting.
+
 **What this shows:** no tool wins everywhere. Lightpanda is fastest and best on GitHub and some job boards but unreliable on Reddit, LinkedIn and Cloudflare sites. Agent Browser is best on LinkedIn. Results also vary between runs: Bayt and NaukriGulf passed once and failed on a later run.
 
 **Which route each site uses:** GitHub uses `gh` (Lightpanda for public pages). Reddit uses the connected app. LinkedIn uses Agent Browser, with Patchright as fallback. Naukri, Foundit and Wellfound use a Lightpanda scan with a signed-in browser fallback. Bayt, GulfTalent, NaukriGulf and Indeed need a human in a real browser. Not tested: signed-in pages, repeat runs, Obscura's scrape and mcp modes, and individual job or listing pages.
