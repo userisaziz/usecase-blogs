@@ -75,15 +75,25 @@ Lightpanda is best on all four GitHub pages (about 1 to 3 s), with Patchright as
 
 ## Fallback candidates (2026-12-10)
 
-Camoufox (modified Firefox) tried on pages that blocked the other tools. One pass per page, headless, logged out, fresh browser each time; times include launch. Nodriver, Stagehand, Skyvern and Crawlee: not run yet. Only LinkedIn has reported so far; Naukri and Reddit rows are pending.
+Camoufox (modified Firefox) and Nodriver (custom Chrome over CDP) tried on pages that blocked the other tools. One pass per page, headless, logged out, read-only, fresh browser each time; times include launch. Stagehand, Skyvern and Crawlee were not run: they don't address bot blocking. Nodriver was not run on LinkedIn, since it would duplicate Patchright.
 
-| Site / page | Camoufox time | Result |
+| Site / page | Camoufox | Nodriver |
 |---|---|---|
-| LinkedIn job search (AI engineer, Bengaluru) | 43.3 s | Pass: 9,000+ roles title, 120 card elements (Lightpanda returned zero here) |
-| LinkedIn company page (Microsoft) | 26.2 s | Pass |
-| LinkedIn public profile | 32.1 s | Fail: HTTP 999, redirected to sign-up wall (single pass, may differ on rerun) |
+| LinkedIn job search (AI engineer, Bengaluru) | Pass, 43.3 s: 9,000+ roles title, 120 card elements (Lightpanda returned zero here) | Not run |
+| LinkedIn company page (Microsoft) | Pass, 26.2 s | Not run |
+| LinkedIn public profile | Fail, 32.1 s: HTTP 999, sign-up wall | Not run |
+| Naukri search | Inconsistent: 32.7 s loaded title and 1,391 chars but 0 job cards (selector may be wrong); 50.1 s returned an empty page | Fail, 8.0 s: Access Denied |
+| Naukri public job page | Pass, 51.0 s: full title and 3,529 chars of job text, no login wall | Fail, 7.9 s: Access Denied |
+| Reddit r/coolgithubprojects listing | Pass, 23.2 s: 32 post links, no wall | Fail, 7.6-11.2 s: "Prove your humanity" |
+| Reddit r/programming listing | Pass, 24.5 s: 5 post links, no wall | Fail: "Prove your humanity" |
+| Reddit post page | Partial, 52.1 s: title and author, 718 chars of body, probably no comments (may be render delay) | Fail: "Prove your humanity" |
 
-Notes: Camoufox is a read-only third fallback after Agent Browser and Patchright, and does not help on LinkedIn public profiles. Setup: the ~1.2 GB browser download stalled in its own fetcher and was fetched by hand with curl.
+Verdicts:
+- **Camoufox:** read-only third fallback after Agent Browser and Patchright. Works on Reddit listings and single Naukri job pages. Does not help on LinkedIn public profiles and is unreliable on Naukri search, so Lightpanda stays the Naukri read route.
+- **Nodriver:** blocked on every page it ran on (Naukri, Reddit). Dropped.
+- **Routing unchanged:** LinkedIn Agent Browser then Patchright; Reddit the connected app; Naukri Lightpanda logged out. None of this was tested on signed-in sessions or apply runs.
+
+Caveats: all single passes. Rerun the Naukri search (selector check) and the Reddit post page (longer wait) before treating them as settled. Setup: the ~1.2 GB Camoufox download stalled in its own fetcher and was fetched by hand with curl; Nodriver needs Python 3.10+ (run under 3.12 with system Chrome).
 
 ## Why the Chromium tools lost
 
